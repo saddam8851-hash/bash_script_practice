@@ -1,0 +1,19 @@
+#!/bin/bash
+
+for user in `more /script/userlist.txt`
+
+do
+        useradd $user
+        echo "User Created $user"
+done
+
+for user in `more /script/userlist.txt`
+
+do
+
+        echo $user
+#       echo "jetking" | passwd --stdin "$user"
+        echo $user"@123" | passwd --stdin "$user"
+        echo " password Set "
+
+done
