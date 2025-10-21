@@ -1,0 +1,11 @@
+#!/bin/bash
+
+touch /root/covid19
+
+if [ $? -eq 0 ] ; then
+        echo "We are infected"
+        exit 0
+else
+        echo "We are safe"
+        exit 1
+fi
