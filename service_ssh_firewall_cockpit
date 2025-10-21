@@ -1,0 +1,36 @@
+#!/bin/bash
+
+systemctl is-active sshd.service | grep 'inactive' > /dev/null
+
+if 
+        [ $? -eq 0 ]; then
+        echo "SSH service is Stop"
+        echo "SSH service is starting..."
+        systemctl start sshd.service
+else
+        echo "SSH service is already running"
+fi
+
+
+systemctl is-active firewalld.service | grep 'inactive' > /dev/null
+
+if
+        [ $? -eq 0 ]; then
+        echo "Firewall service is Stop"
+        echo "Firewall service is starting..."
+        systemctl start firewalld.service
+else
+        echo "Firewall service is already running"
+fi
+
+systemctl is-active cockpit.service | grep 'inactive' > /dev/null
+
+if
+
+        [ $? -eq 0 ]; then
+        echo "cockpit service is Stop"
+        echo "cockpit service is starting..."
+        systemctl start cockpit.service
+else
+        echo "cockpit service is already running"
+fi
