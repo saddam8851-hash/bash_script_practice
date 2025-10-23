@@ -1,0 +1,9 @@
+# vim /etc/dconf/db/local.d/00-login-screen --> location where you need to crate a file
+
+
+[org/gnome/login-screen]
+disable-user-list=true
+
+
+# dconf update - like registry in windows
+# systemctl restart gdm display manager
